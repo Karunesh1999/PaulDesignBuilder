@@ -1,0 +1,20 @@
+export const COMPANY_INFO = {
+  name: 'Paul Design Builders',
+  shortName: 'PAUL DESIGN',
+  subtitle: 'BUILDERS',
+  tagline: 'Designers & Builders of Quality New Homes & Custom Designed Room Additions.',
+  category: 'Custom Home Building and Residential Construction',
+  experienceYears: '30+',
+  combinedFamilyYears: '50+',
+  phoneDisplay: '(630) 863-5500',
+  phoneHref: 'tel:+16308635500',
+  email: 'paul@pauldesignbuilders.com',
+  emailHref: 'mailto:paul@pauldesignbuilders.com',
+  addressLine1: '5107 Washington St., Suite A',
+  addressLine2: 'Downers Grove, IL 60515, USA',
+  fullAddress: '5107 Washington St., Suite A, Downers Grove, IL 60515, USA',
+  mapsHref:
+    'https://www.google.com/maps/search/?api=1&query=5107+Washington+St+Suite+A+Downers+Grove+IL+60515',
+  serviceArea: 'Chicagoland and surrounding suburban areas (DuPage, Cook & Will Counties)',
+  website: 'https://www.pauldesignbuilders.com/',
+} as const

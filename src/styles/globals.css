@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --navy-primary: #172431;
+  --navy-secondary: #243646;
+  --navy-deep: #101B25;
+  --gold-champagne: #C6A15B;
+  --gold-soft: #D8BB83;
+  --background: #F6F5F0;
+  --card-bg: #FFFFFF;
+  --surface-secondary: #EAEDEB;
+  --text-primary: #20252A;
+  --text-secondary: #6F7880;
+  --border-color: #D9DAD5;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background-color: var(--background);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
