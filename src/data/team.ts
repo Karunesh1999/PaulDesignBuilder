@@ -1,4 +1,5 @@
 import type { TeamMember } from '../types'
+import { APP_IMAGES } from './images'
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
@@ -8,6 +9,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       'Leads all residential construction operations across Chicagoland, overseeing field craftsmanship, structural quality, and on-site project supervision.',
     initials: 'PJ',
+    image: APP_IMAGES.teamPaulJr,
     focusAreas: ['Custom Home Building', 'Chief Site Supervision', 'Quality Control'],
   },
   {
@@ -17,6 +19,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       'Directs in-house architectural drafting, conceptual floor plans, structural elevations, and proper construction services supervision.',
     initials: 'P3',
+    image: APP_IMAGES.teamPaulIii,
     focusAreas: ['Architectural Drafting', 'Floor Plans & Elevations', 'Design Supervision'],
   },
   {
@@ -26,6 +29,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       'Supports clients with real estate buying and selling guidance, home staging, and product selection coordination throughout the build.',
     initials: 'LP',
+    image: APP_IMAGES.teamLucy,
     focusAreas: ['Real Estate Support', 'Home Staging', 'Client Product Selections'],
   },
   {
@@ -35,6 +39,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       'Manages digital presence, client communications, advertising, and serves as creator of Step Protect Plus.',
     initials: 'JP',
+    image: APP_IMAGES.teamJimmy,
     focusAreas: ['Digital Communications', 'Brand Marketing', 'Step Protect Plus'],
   },
   {
@@ -44,6 +49,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     description:
       'Guides interior finish palettes, spatial styling, cabinetry, fixtures, and cohesive residential and commercial design consulting.',
     initials: 'OP',
+    image: APP_IMAGES.teamOlivia,
     focusAreas: ['Interior Design', 'Finish Selection', 'Residential & Commercial'],
   },
 ]

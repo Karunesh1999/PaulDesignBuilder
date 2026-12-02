@@ -1,6 +1,7 @@
 import React from 'react'
 import { PageLayout } from '../components/common/PageLayout'
 import { PrimaryButton } from '../components/common/PrimaryButton'
+import { AppImage } from '../components/common/AppImage'
 import { TEAM_MEMBERS } from '../data/team'
 
 export const TeamPage: React.FC = () => {
@@ -20,13 +21,22 @@ export const TeamPage: React.FC = () => {
               className="rounded-2xl bg-white border border-[#D9DAD5] p-4 space-y-3"
             >
               <div className="flex items-center gap-3.5">
-                {/* Clean Architectural Monogram Placeholder (no fabricated real-person stock photos) */}
-                <div
-                  aria-label={`${member.name} portrait placeholder`}
-                  className="w-14 h-14 rounded-2xl bg-[#172431] border border-[#C6A15B]/50 text-[#D8BB83] flex items-center justify-center shrink-0 font-serif-heading text-lg font-semibold"
-                >
-                  {member.initials}
-                </div>
+                {member.image ? (
+                  <div className="w-16 h-16 rounded-2xl overflow-hidden border border-[#C6A15B]/60 bg-[#EAEDEB] shrink-0">
+                    <AppImage
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-top"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    aria-label={`${member.name} portrait placeholder`}
+                    className="w-16 h-16 rounded-2xl bg-[#172431] border border-[#C6A15B]/50 text-[#D8BB83] flex items-center justify-center shrink-0 font-serif-heading text-lg font-semibold"
+                  >
+                    {member.initials}
+                  </div>
+                )}
                 <div className="min-w-0">
                   <h2 className="font-serif-heading text-base font-semibold text-[#172431]">
                     {member.name}

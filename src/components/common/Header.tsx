@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, Phone, ChevronRight } from 'lucide-react'
 import { BackButton } from './BackButton'
 import { COMPANY_INFO } from '../../data/company'
+import { APP_IMAGES } from '../../data/images'
 import { DRAWER_MENU_SECTIONS } from '../../data/navigation'
 
 interface HeaderProps {
@@ -44,18 +45,12 @@ export const Header: React.FC<HeaderProps> = ({
                 </div>
               </>
             ) : (
-              <Link to="/" className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-[#C6A15B]/15 border border-[#C6A15B]/50 flex items-center justify-center shrink-0">
-                  <span className="font-serif-heading text-sm font-bold text-[#C6A15B]">P</span>
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-[0.14em] text-white uppercase leading-none">
-                    {COMPANY_INFO.shortName}
-                  </p>
-                  <p className="text-[10px] tracking-[0.22em] text-[#C6A15B] uppercase mt-0.5 leading-none">
-                    {COMPANY_INFO.subtitle}
-                  </p>
-                </div>
+              <Link to="/" className="flex items-center gap-2 min-w-0">
+                <img
+                  src={APP_IMAGES.pdbLogo}
+                  alt={COMPANY_INFO.name}
+                  className="h-7 w-auto object-contain max-w-[165px]"
+                />
               </Link>
             )}
           </div>

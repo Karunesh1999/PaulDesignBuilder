@@ -21,7 +21,7 @@ export const AboutPage: React.FC = () => {
         {/* Hero */}
         <div className="relative rounded-2xl overflow-hidden bg-[#172431] min-h-[210px] flex items-end">
           <AppImage
-            src={APP_IMAGES.customHomeExterior}
+            src={APP_IMAGES.aboutHero}
             alt="Paul Design Builders custom residence"
             eager
             className="absolute inset-0 w-full h-full"

@@ -1,12 +1,23 @@
 import React, { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Upload, Loader2 } from 'lucide-react'
+import { format, parseISO } from 'date-fns'
+import { Upload, Loader2, Calendar as CalendarIcon } from 'lucide-react'
 import { ProjectTypeSelector, PROJECT_TYPES } from './ProjectTypeSelector'
 import { FormField } from './FormField'
 import { SuccessMessage } from './SuccessMessage'
 import { PrimaryButton } from '../common/PrimaryButton'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select'
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
+import { Calendar } from '../ui/calendar'
+import { cn } from '../../lib/utils'
 
 const consultationSchema = z.object({
   projectType: z.enum(PROJECT_TYPES, {
@@ -37,15 +48,33 @@ type ConsultationFormValues = z.infer<typeof consultationSchema>
 const inputClass =
   'w-full rounded-xl bg-white border border-[#D9DAD5] px-3.5 py-2.5 text-sm text-[#20252A] placeholder:text-[#6F7880] focus:outline-none focus:border-[#C6A15B] transition-colors'
 
+const TIMELINE_OPTIONS = [
+  'Immediately',
+  '1-3 Months',
+  '3-6 Months',
+  '6-12 Months',
+  'Planning / Exploring',
+] as const
+
+const BUDGET_OPTIONS = [
+  'Prefer to discuss',
+  'Under $75,000',
+  '$75,000 - $150,000',
+  '$150,000 - $350,000',
+  '$350,000+',
+] as const
+
 export const ConsultationForm: React.FC = () => {
   const [submittedData, setSubmittedData] = useState<{
     fullName: string
     projectType: string
   } | null>(null)
   const [inspirationFileName, setInspirationFileName] = useState<string>('')
+  const [dateOpen, setDateOpen] = useState(false)
 
   const {
     register,
+    control,
     handleSubmit,
     setValue,
     watch,
@@ -57,6 +86,7 @@ export const ConsultationForm: React.FC = () => {
       projectType: 'Custom Home',
       preferredContactMethod: 'Phone',
       projectTimeline: '3-6 Months',
+      projectBudget: 'Prefer to discuss',
     },
   })
 
@@ -162,11 +192,42 @@ export const ConsultationForm: React.FC = () => {
           required
           error={errors.preferredDate?.message}
         >
-          <input
-            id="preferredDate"
-            type="date"
-            className={inputClass}
-            {...register('preferredDate')}
+          <Controller
+            control={control}
+            name="preferredDate"
+            render={({ field }) => {
+              const selectedDate = field.value ? parseISO(field.value) : undefined
+              return (
+                <Popover open={dateOpen} onOpenChange={setDateOpen}>
+                  <PopoverTrigger asChild>
+                    <button
+                      id="preferredDate"
+                      type="button"
+                      className={cn(
+                        'flex h-10 w-full items-center justify-between rounded-xl border border-[#D9DAD5] bg-white px-3.5 py-2 text-sm text-left transition-colors focus:outline-none focus:border-[#C6A15B] focus:ring-1 focus:ring-[#C6A15B]',
+                        !selectedDate && 'text-[#6F7880]'
+                      )}
+                    >
+                      <span className="truncate">
+                        {selectedDate ? format(selectedDate, 'PPP') : 'Select consultation date'}
+                      </span>
+                      <CalendarIcon className="h-4 w-4 text-[#C6A15B] shrink-0 ml-2" />
+                    </button>
+                  </PopoverTrigger>
+                  <PopoverContent align="start">
+                    <Calendar
+                      mode="single"
+                      selected={selectedDate}
+                      onSelect={(date) => {
+                        field.onChange(date ? format(date, 'yyyy-MM-dd') : '')
+                        setDateOpen(false)
+                      }}
+                      disabled={{ before: new Date() }}
+                    />
+                  </PopoverContent>
+                </Popover>
+              )
+            }}
           />
         </FormField>
 
@@ -176,13 +237,24 @@ export const ConsultationForm: React.FC = () => {
           required
           error={errors.projectTimeline?.message}
         >
-          <select id="projectTimeline" className={inputClass} {...register('projectTimeline')}>
-            <option value="Immediately">Immediately</option>
-            <option value="1-3 Months">1–3 Months</option>
-            <option value="3-6 Months">3–6 Months</option>
-            <option value="6-12 Months">6–12 Months</option>
-            <option value="Planning / Exploring">Planning / Exploring</option>
-          </select>
+          <Controller
+            control={control}
+            name="projectTimeline"
+            render={({ field }) => (
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger id="projectTimeline">
+                  <SelectValue placeholder="Select timeline" />
+                </SelectTrigger>
+                <SelectContent>
+                  {TIMELINE_OPTIONS.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {option}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
         </FormField>
       </div>
 
@@ -193,14 +265,21 @@ export const ConsultationForm: React.FC = () => {
           required
           error={errors.preferredContactMethod?.message}
         >
-          <select
-            id="preferredContactMethod"
-            className={inputClass}
-            {...register('preferredContactMethod')}
-          >
-            <option value="Phone">Phone</option>
-            <option value="Email">Email</option>
-          </select>
+          <Controller
+            control={control}
+            name="preferredContactMethod"
+            render={({ field }) => (
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger id="preferredContactMethod">
+                  <SelectValue placeholder="Select contact method" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Phone">Phone</SelectItem>
+                  <SelectItem value="Email">Email</SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          />
         </FormField>
 
         <FormField
@@ -208,13 +287,24 @@ export const ConsultationForm: React.FC = () => {
           htmlFor="projectBudget"
           error={errors.projectBudget?.message}
         >
-          <select id="projectBudget" className={inputClass} {...register('projectBudget')}>
-            <option value="">Prefer to discuss</option>
-            <option value="Under $75,000">Under $75,000</option>
-            <option value="$75,000 - $150,000">$75,000 – $150,000</option>
-            <option value="$150,000 - $350,000">$150,000 – $350,000</option>
-            <option value="$350,000+">$350,000+</option>
-          </select>
+          <Controller
+            control={control}
+            name="projectBudget"
+            render={({ field }) => (
+              <Select value={field.value || 'Prefer to discuss'} onValueChange={field.onChange}>
+                <SelectTrigger id="projectBudget">
+                  <SelectValue placeholder="Prefer to discuss" />
+                </SelectTrigger>
+                <SelectContent>
+                  {BUDGET_OPTIONS.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {option}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
         </FormField>
       </div>
 

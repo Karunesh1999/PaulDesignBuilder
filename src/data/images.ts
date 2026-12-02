@@ -1,10 +1,16 @@
 export const APP_IMAGES = {
+  pdbLogo: '/assets/pdb-logo.png',
   heroCustomHome: '/assets/hero-custom-home.jpg',
   customHomeExterior: '/assets/custom-home-exterior.jpg',
   architecturalBlueprints: '/assets/architectural-blueprints.jpg',
   constructionConsulting: '/assets/construction-consulting.jpg',
   homeRenovation: '/assets/home-renovation.jpg',
   modernKitchen: '/assets/modern-kitchen.jpg',
+  berwynKitchen: '/assets/berwyn-kitchen.jpg',
+  brookfieldKitchen: '/assets/brookfield-kitchen.jpg',
+  brookfieldDining: '/assets/brookfield-dining.jpg',
+  berwynCabinetry: '/assets/berwyn-cabinetry.jpg',
+  brookfieldCabinets: '/assets/brookfield-cabinets.jpg',
   luxuryBathroom: '/assets/luxury-bathroom.jpg',
   roomAddition: '/assets/room-addition.jpg',
   finishedBasement: '/assets/finished-basement.jpg',
@@ -13,6 +19,12 @@ export const APP_IMAGES = {
   afterInterior: '/assets/after-interior.jpg',
   render3dHome: '/assets/render-3d-home.jpg',
   realEstateHome: '/assets/real-estate-home.jpg',
+  aboutHero: '/assets/about-hero.jpg',
+  teamPaulJr: '/assets/team-paul-jr.jpg',
+  teamPaulIii: '/assets/team-paul-iii.jpg',
+  teamLucy: '/assets/team-lucy.jpg',
+  teamJimmy: '/assets/team-jimmy.jpg',
+  teamOlivia: '/assets/team-olivia.jpg',
 } as const
 
 export const FALLBACK_IMAGE = '/assets/hero-custom-home.jpg'
