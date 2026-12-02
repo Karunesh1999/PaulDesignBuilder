@@ -15,8 +15,8 @@ export const PROJECTS: Project[] = [
       APP_IMAGES.modernKitchen,
       APP_IMAGES.livingRoomRemodel,
     ],
-    beforeImage: APP_IMAGES.beforeInterior,
-    afterImage: APP_IMAGES.heroCustomHome,
+    beforeImage: APP_IMAGES.beforeLivingRoom,
+    afterImage: APP_IMAGES.livingRoomRemodel,
     overview:
       'Representative Chicagoland custom home showcase featuring open-concept architectural framing, high-efficiency glazing, and tailored exterior masonry and siding.',
     scope: [
@@ -40,8 +40,8 @@ export const PROJECTS: Project[] = [
       APP_IMAGES.berwynCabinetry,
       APP_IMAGES.modernKitchen,
     ],
-    beforeImage: APP_IMAGES.beforeInterior,
-    afterImage: APP_IMAGES.berwynKitchen,
+    beforeImage: APP_IMAGES.beforeModernKitchen,
+    afterImage: APP_IMAGES.modernKitchen,
     overview:
       'Complete Berwyn kitchen transformation featuring custom cabinetry, recessed lighting, and upgraded functional prep space.',
     scope: [
@@ -103,8 +103,8 @@ export const PROJECTS: Project[] = [
       APP_IMAGES.brookfieldDining,
       APP_IMAGES.brookfieldCabinets,
     ],
-    beforeImage: APP_IMAGES.beforeInterior,
-    afterImage: APP_IMAGES.brookfieldKitchen,
+    beforeImage: APP_IMAGES.beforeLivingRoom,
+    afterImage: APP_IMAGES.livingRoomRemodel,
     overview:
       'Comprehensive Brookfield interior remodel uniting custom kitchen cabinetry, dining room finishes, and upgraded architectural lighting.',
     scope: [
@@ -177,8 +177,8 @@ export const TRANSFORMATION_PAIRS: TransformationPair[] = [
     title: 'Main-Level Framing to Open Living Space',
     location: 'Downers Grove, IL',
     category: 'Interior Renovation',
-    beforeImage: APP_IMAGES.beforeInterior,
-    afterImage: APP_IMAGES.afterInterior,
+    beforeImage: APP_IMAGES.beforeLivingRoom,
+    afterImage: APP_IMAGES.livingRoomRemodel,
     summary:
       'Full structural reconfiguration replacing compartmentalized framing with an open, sunlit living and dining environment.',
   },
@@ -187,7 +187,7 @@ export const TRANSFORMATION_PAIRS: TransformationPair[] = [
     title: 'Structural Gut to Modern Chef Kitchen',
     location: 'Chicagoland Suburbs, IL',
     category: 'Kitchen Remodeling',
-    beforeImage: APP_IMAGES.beforeInterior,
+    beforeImage: APP_IMAGES.beforeModernKitchen,
     afterImage: APP_IMAGES.modernKitchen,
     summary:
       'Complete mechanical, electrical, and finish transformation featuring custom cabinetry and stone surfaces.',
